@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Epstein Document Library</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0c0c0f;
+    --surface: #13131a;
+    --surface2: #1a1a24;
+    --border: #2a2a3a;
+    --border2: #3a3a50;
+    --gold: #c8a84b;
+    --gold2: #8a6e28;
+    --text: #e8e6f0;
+    --muted: #7a7890;
+    --muted2: #4a4860;
+    --doj: #1a3a6a;
+    --court: #6a3a1a;
+    --foia: #1a5a2a;
+    --prior: #4a1a6a;
+    --house: #6a1a2a;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* grain overlay */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 9999; opacity: 0.4;
+  }
+
+  /* HEADER */
+  header {
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    position: sticky; top: 0;
+    background: rgba(12,12,15,0.95);
+    backdrop-filter: blur(12px);
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 15px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .logo-seal {
+    width: 28px; height: 28px;
+    border: 2px solid var(--gold2);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+  }
+  .header-right {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    text-align: right;
+    line-height: 1.8;
+  }
+
+  /* HERO */
+  .hero {
+    padding: 64px 40px 48px;
+    border-bottom: 1px solid var(--border);
+    position: relative; overflow: hidden;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; right: -100px; top: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(200,168,75,0.04) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px; letter-spacing: 3px;
+    color: var(--gold2); text-transform: uppercase;
+    margin-bottom: 16px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: block;
+    width: 24px; height: 1px; background: var(--gold2);
+  }
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: clamp(28px, 4vw, 48px);
+    line-height: 1.1; letter-spacing: -1px;
+    color: var(--text); margin-bottom: 16px;
+  }
+  h1 span { color: var(--gold); }
+  .hero-sub {
+    color: var(--muted); font-size: 14px; max-width: 600px;
+    line-height: 1.7; margin-bottom: 32px;
+  }
+
+  /* SEARCH */
+  .search-wrap {
+    display: flex; gap: 10px; max-width: 600px;
+  }
+  .search-input {
+    flex: 1; background: var(--surface);
+    border: 1px solid var(--border2);
+    color: var(--text); font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 14px; padding: 12px 16px;
+    outline: none; transition: border-color 0.2s;
+    border-radius: 4px;
+  }
+  .search-input::placeholder { color: var(--muted2); }
+  .search-input:focus { border-color: var(--gold2); }
+  .search-btn {
+    background: var(--gold); color: #0c0c0f;
+    border: none; font-family: 'Syne', sans-serif;
+    font-weight: 700; font-size: 12px;
+    letter-spacing: 2px; padding: 12px 24px;
+    cursor: pointer; transition: all 0.15s;
+    text-transform: uppercase; border-radius: 4px;
+  }
+  .search-btn:hover { background: #e0c060; }
+
+  .stats-row {
+    display: flex; gap: 32px; margin-top: 32px;
+    flex-wrap: wrap;
+  }
+  .stat { }
+  .stat-num {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: 22px; color: var(--gold);
+  }
+  .stat-label {
+    font-size: 11px; color: var(--muted);
+    letter-spacing: 1px; text-transform: uppercase;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  /* MAIN LAYOUT */
+  .main {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    min-height: calc(100vh - 200px);
+  }
+
+  /* SIDEBAR */
+  .sidebar {
+    border-right: 1px solid var(--border);
+    padding: 24px 0;
+    position: sticky; top: 60px;
+    height: calc(100vh - 60px);
+    overflow-y: auto;
+  }
+  .sidebar::-webkit-scrollbar { width: 3px; }
+  .sidebar::-webkit-scrollbar-track { background: transparent; }
+  .sidebar::-webkit-scrollbar-thumb { background: var(--border2); }
+
+  .sidebar-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px; letter-spacing: 2px;
+    color: var(--muted2); text-transform: uppercase;
+    padding: 0 20px 8px;
+  }
+  .filter-btn {
+    display: flex; align-items: center; gap: 10px;
+    width: 100%; padding: 9px 20px;
+    background: none; border: none;
+    color: var(--muted); font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 12px; cursor: pointer;
+    transition: all 0.12s; text-align: left;
+    border-left: 2px solid transparent;
+  }
+  .filter-btn:hover { color: var(--text); background: var(--surface); }
+  .filter-btn.active {
+    color: var(--text); background: var(--surface);
+    border-left-color: var(--gold);
+  }
+  .filter-dot {
+    width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0;
+  }
+  .filter-count {
+    margin-left: auto;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px; color: var(--muted2);
+  }
+  .sidebar-divider {
+    border: none; border-top: 1px solid var(--border);
+    margin: 12px 20px;
+  }
+
+  /* CONTENT */
+  .content { padding: 32px 40px; }
+
+  .results-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 24px;
+  }
+  .results-count {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px; color: var(--muted);
+  }
+  .results-count strong { color: var(--gold); }
+
+  /* RECORD CARDS */
+  .records-grid {
+    display: flex; flex-direction: column; gap: 2px;
+  }
+
+  .record-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 20px 24px;
+    transition: all 0.15s;
+    cursor: pointer;
+    border-radius: 4px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12px; align-items: start;
+    text-decoration: none; color: inherit;
+  }
+  .record-card:hover {
+    border-color: var(--border2);
+    background: var(--surface2);
+    transform: translateX(2px);
+  }
+
+  .record-top {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 6px; flex-wrap: wrap;
+  }
+  .cat-badge {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px; letter-spacing: 1px;
+    padding: 3px 8px; border-radius: 2px;
+    text-transform: uppercase; font-weight: 500;
+    flex-shrink: 0;
+  }
+  .cat-doj    { background: rgba(26,58,106,0.5); color: #6a9ade; border: 1px solid rgba(26,58,106,0.8); }
+  .cat-court  { background: rgba(106,58,26,0.5); color: #de9a6a; border: 1px solid rgba(106,58,26,0.8); }
+  .cat-foia   { background: rgba(26,90,42,0.5);  color: #6ade8a; border: 1px solid rgba(26,90,42,0.8); }
+  .cat-prior  { background: rgba(74,26,106,0.5); color: #aa6ade; border: 1px solid rgba(74,26,106,0.8); }
+  .cat-house  { background: rgba(106,26,42,0.5); color: #de6a7a; border: 1px solid rgba(106,26,42,0.8); }
+
+  .record-id {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px; color: var(--muted2);
+  }
+  .record-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 600; font-size: 15px;
+    color: var(--text); margin-bottom: 4px;
+    line-height: 1.3;
+  }
+  .record-source {
+    font-size: 11px; color: var(--muted);
+    font-family: 'IBM Plex Mono', monospace;
+    margin-bottom: 8px;
+  }
+  .record-desc {
+    font-size: 13px; color: var(--muted);
+    line-height: 1.6;
+  }
+  .record-desc mark {
+    background: rgba(200,168,75,0.2);
+    color: var(--gold); border-radius: 2px; padding: 0 2px;
+  }
+
+  .record-arrow {
+    color: var(--muted2); font-size: 18px;
+    transition: transform 0.15s, color 0.15s;
+    padding-top: 4px;
+  }
+  .record-card:hover .record-arrow {
+    transform: translateX(4px); color: var(--gold);
+  }
+
+  /* NO RESULTS */
+  .no-results {
+    text-align: center; padding: 80px 20px;
+    color: var(--muted);
+  }
+  .no-results-icon { font-size: 40px; margin-bottom: 16px; opacity: 0.3; }
+  .no-results h3 {
+    font-family: 'Syne', sans-serif; font-size: 18px;
+    color: var(--muted); margin-bottom: 8px;
+  }
+
+  /* NOTICE BAR */
+  .notice {
+    background: rgba(200,168,75,0.06);
+    border: 1px solid rgba(200,168,75,0.15);
+    padding: 12px 20px; margin-bottom: 24px;
+    border-radius: 4px;
+    font-size: 12px; color: var(--muted);
+    line-height: 1.6;
+  }
+  .notice strong { color: var(--gold); }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 32px 40px;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 16px;
+  }
+  .footer-left {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px; color: var(--muted2); line-height: 1.8;
+  }
+  .footer-doj-link {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px; color: var(--gold2);
+    text-decoration: none; transition: color 0.15s;
+    border: 1px solid var(--gold2); padding: 8px 16px;
+    border-radius: 3px;
+  }
+  .footer-doj-link:hover { color: var(--gold); border-color: var(--gold); }
+
+  @media (max-width: 700px) {
+    .main { grid-template-columns: 1fr; }
+    .sidebar { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--border); }
+    header { padding: 0 16px; }
+    .hero { padding: 40px 16px 32px; }
+    .content { padding: 24px 16px; }
+    footer { padding: 24px 16px; flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-seal">⚖</div>
+    Epstein Document Library
+  </div>
+  <div class="header-right">
+    Source: U.S. Department of Justice<br>
+    justice.gov/epstein · Last updated Mar 2026
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-eyebrow">Public Record</div>
+  <h1>Epstein Files<br><span>Document Library</span></h1>
+  <p class="hero-sub">All publicly released records from the U.S. Department of Justice Epstein Library, including DOJ disclosures, court records, FOIA responses, and House Committee materials. All documents link directly to official sources.</p>
+
+  <div class="search-wrap">
+    <input class="search-input" id="searchInput" type="text" placeholder="Search by name, case number, year, keyword..." autocomplete="off">
+    <button class="search-btn" onclick="doSearch()">Search</button>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat">
+      <div class="stat-num" id="totalCount">40</div>
+      <div class="stat-label">Total Records</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">3.5M</div>
+      <div class="stat-label">Pages Released</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">12</div>
+      <div class="stat-label">DOJ Data Sets</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">2026</div>
+      <div class="stat-label">Last Updated</div>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+  <aside class="sidebar">
+    <div class="sidebar-label">Filter by type</div>
+    <button class="filter-btn active" onclick="filterCat('all', this)">
+      <span class="filter-dot" style="background:#c8a84b"></span>
+      All Records
+      <span class="filter-count" id="count-all"></span>
+    </button>
+    <hr class="sidebar-divider">
+    <button class="filter-btn" onclick="filterCat('DOJ Disclosure', this)">
+      <span class="filter-dot" style="background:#6a9ade"></span>
+      DOJ Disclosures
+      <span class="filter-count" id="count-doj"></span>
+    </button>
+    <button class="filter-btn" onclick="filterCat('Court Record', this)">
+      <span class="filter-dot" style="background:#de9a6a"></span>
+      Court Records
+      <span class="filter-count" id="count-court"></span>
+    </button>
+    <button class="filter-btn" onclick="filterCat('FOIA', this)">
+      <span class="filter-dot" style="background:#6ade8a"></span>
+      FOIA Records
+      <span class="filter-count" id="count-foia"></span>
+    </button>
+    <button class="filter-btn" onclick="filterCat('Prior Disclosure', this)">
+      <span class="filter-dot" style="background:#aa6ade"></span>
+      Prior Disclosures
+      <span class="filter-count" id="count-prior"></span>
+    </button>
+    <button class="filter-btn" onclick="filterCat('House Committee', this)">
+      <span class="filter-dot" style="background:#de6a7a"></span>
+      House Committee
+      <span class="filter-count" id="count-house"></span>
+    </button>
+    <hr class="sidebar-divider">
+    <div class="sidebar-label" style="margin-top:8px">Official Source</div>
+    <a href="https://www.justice.gov/epstein" target="_blank" class="filter-btn" style="color:#c8a84b;font-size:11px">
+      ↗ justice.gov/epstein
+    </a>
+  </aside>
+
+  <main class="content">
+    <div class="notice">
+      <strong>Note:</strong> Clicking any record opens the official document on <strong>justice.gov</strong>. Redactions of victim names and identifying information have been applied to all documents by the DOJ.
+    </div>
+    <div class="results-header">
+      <div class="results-count" id="resultsCount"><strong>40</strong> records found</div>
+    </div>
+    <div class="records-grid" id="recordsGrid"></div>
+  </main>
+</div>
+
+<footer>
+  <div class="footer-left">
+    All documents sourced from the U.S. Department of Justice<br>
+    This site is not affiliated with the DOJ — for informational purposes only<br>
+    Last synced: March 2026
+  </div>
+  <a href="https://www.justice.gov/epstein" target="_blank" class="footer-doj-link">
+    ↗ Visit Official DOJ Library
+  </a>
+</footer>
+
+<script>
+const RECORDS = [
+  // DOJ DATA SETS
+  { id:"DS-001", cat:"DOJ Disclosure", title:"Data Set 1", source:"Epstein Files Transparency Act (H.R. 4405)", desc:"First batch of releasable DOJ documents under the Epstein Files Transparency Act. Victim names and identifying information redacted.", url:"https://www.justice.gov/epstein/doj-disclosures/data-set-1-files", tags:"doj data set efta transparency act" },
+  { id:"DS-002", cat:"DOJ Disclosure", title:"Data Set 2", source:"Epstein Files Transparency Act (H.R. 4405)", desc:"Second batch of releasable DOJ documents. Audio file redactions implemented through use of a steady solid tone.", url:"https://www.justice.gov/epstein/doj-disclosures/data-set-2-files", tags:"doj data set efta" },
+  { id:"DS-003", cat:"DOJ Disclosure", title:"Data Set 3", source:"Epstein Files Transparency Act (H.R. 4405)", desc:"Third batch of releasable DOJ documents released under congressional deadline.", url:"https://www.justice.gov/epstein/doj-disclosures/data-set-3-files", tags:"doj data set efta" },
+  { id:"DS-004", cat:"DOJ Disclosure", title:"Data Set 4", source:"Epstein Files Transparency Act (H.R. 4405)", desc:"Fourth batch of releasable DOJ documents.", url:"https://www.justice.gov/epstein/doj-disclosures/data-set-4-files", tags:"doj data set efta" },
+  { id:"DS-005", cat:"DOJ Disclosure", title:"Data Set 5", source:"Epstein Files Transparency Act (H.R. 4405)", desc:"Fifth batch of releasable DOJ documents.", url:"https://www.justice.gov/epstein/doj-disclosures/data-set-5-files", tags:"doj data set efta" },
+  { id:"DS-006", cat:"DOJ Disclosure", title:"Data Set 6", source:"Epstein Files Transparency Act (H.R. 4405)", desc:"Sixth batch of releasable DOJ documents.", url:"https://www.justice.gov/epstein/doj-disclosures/data-set-6-files", tags:"doj data set efta" },
+  { id:"DS-007", cat:"DOJ Disclosure", title:"Data Set 7", source:"Epstein Files Transparency Act (H.R. 4405)", desc:"Seventh batch of releasable DOJ documents.", url:"https://www.justice.gov/epstein/doj-disclosures/data-set-7-files", tags:"doj data set efta" },
+  { id:"DS-008", cat:"DOJ Disclosure", title:"Data Set 8", source:"Epstein Files Transparency Act (H.R. 4405)", desc:"Eighth batch of releasable DOJ documents.", url:"https://www.justice.gov/epstein/doj-disclosures/data-set-8-files", tags:"doj data set efta" },
+  { id:"DS-009", cat:"DOJ Disclosure", title:"Data Set 9", source:"Epstein Files Transparency Act (H.R. 4405)", desc:"Ninth batch of releasable DOJ documents.", url:"https://www.justice.gov/epstein/doj-disclosures/data-set-9-files", tags:"doj data set efta" },
+  { id:"DS-010", cat:"DOJ Disclosure", title:"Data Set 10", source:"Epstein Files Transparency Act (H.R. 4405)", desc:"Tenth batch of releasable DOJ documents.", url:"https://www.justice.gov/epstein/doj-disclosures/data-set-10-files", tags:"doj data set efta" },
+  { id:"DS-011", cat:"DOJ Disclosure", title:"Data Set 11", source:"Epstein Files Transparency Act (H.R. 4405)", desc:"Eleventh batch of releasable DOJ documents.", url:"https://www.justice.gov/epstein/doj-disclosures/data-set-11-files", tags:"doj data set efta" },
+  { id:"DS-012", cat:"DOJ Disclosure", title:"Data Set 12", source:"Epstein Files Transparency Act (H.R. 4405)", desc:"Twelfth batch. DOJ published 3.5 million responsive pages in total compliance with the Act.", url:"https://www.justice.gov/epstein/doj-disclosures/data-set-12-files", tags:"doj data set efta 3.5 million pages" },
+  // COURT RECORDS
+  { id:"CR-001", cat:"Court Record", title:"State of Florida v. Epstein (2006)", source:"No. 50-2006-CF-009454 (Fla. 15th Cir. Ct.)", desc:"Florida criminal case from 2006. Led to the widely criticised non-prosecution agreement. Palm Beach County.", url:"https://www.justice.gov/epstein/doj-disclosures/court-records-state-florida-v-epstein-no-50-2006-cf-009454-axxx-mb-fla-15th-cir-ct-2006", tags:"florida state criminal 2006 palm beach non-prosecution agreement npa" },
+  { id:"CR-002", cat:"Court Record", title:"State of Florida v. Epstein (2008)", source:"No. 50-2008-CF-009381 (Fla. 15th Cir. Ct.)", desc:"Second Florida criminal case filed 2008. Related to the same Palm Beach investigation.", url:"https://www.justice.gov/epstein/doj-disclosures/court-records-state-florida-v-epstein-no-50-2008-cf-009381-axxx-mb-fla-15th-cir-ct-2008", tags:"florida state criminal 2008 palm beach" },
+  { id:"CR-003", cat:"Court Record", title:"United States v. Epstein (S.D.N.Y. 2019)", source:"No. 1:19-cr-00490 (S.D.N.Y.)", desc:"Federal criminal indictment July 2019. Charged with sex trafficking of minors and conspiracy. Epstein died in custody August 10 2019 before trial.", url:"https://www.justice.gov/epstein/doj-disclosures/court-records-united-states-v-epstein-no-119-cr-00490-sdny-2019", tags:"federal criminal sdny 2019 indictment sex trafficking minors death custody" },
+  { id:"CR-004", cat:"Court Record", title:"United States v. Epstein — Appeal (2d Cir. 2019)", source:"No. 19-2221 (2d Cir.)", desc:"Second Circuit appeal related to the 2019 federal criminal case.", url:"https://www.justice.gov/epstein/doj-disclosures/court-records-united-states-v-epstein-no-19-2221-2d-cir-2019", tags:"federal appeal 2nd circuit 2019" },
+  { id:"CR-005", cat:"Court Record", title:"United States v. Maxwell (S.D.N.Y. 2020)", source:"No. 1:20-cr-00330 (S.D.N.Y.)", desc:"Federal criminal case against Ghislaine Maxwell. Convicted December 2021. Sentenced to 20 years in prison.", url:"https://www.justice.gov/epstein/doj-disclosures/court-records-united-states-v-maxwell-no-120-cr-00330-sdny-2020", tags:"maxwell federal criminal sdny 2020 convicted sentenced 20 years ghislaine" },
+  { id:"CR-006", cat:"Court Record", title:"United States v. Maxwell — Arrest (D.N.H. 2020)", source:"No. 1:20-mj-00132 (D.N.H.)", desc:"Maxwell's arrest in New Hampshire July 2020.", url:"https://www.justice.gov/epstein/doj-disclosures/court-records-united-states-v-maxwell-no-120-mj-00132-dnh-2020", tags:"maxwell arrest new hampshire 2020 ghislaine" },
+  { id:"CR-007", cat:"Court Record", title:"United States v. Maxwell — Appeals 2020–2022", source:"Nos. 20-3061, 21-0058, 21-0770, 22-1426 (2d Cir.)", desc:"Multiple Second Circuit appeals by Maxwell between 2020 and 2022 challenging her prosecution and conviction.", url:"https://www.justice.gov/epstein/doj-disclosures/court-records-united-states-v-maxwell-no-20-3061-2d-cir-2020", tags:"maxwell appeal 2nd circuit 2020 2021 2022 ghislaine" },
+  { id:"CR-008", cat:"Court Record", title:"Maxwell v. United States — SCOTUS Petition (2025)", source:"No. 24-1073 (U.S. 2025)", desc:"Maxwell's petition for certiorari to the U.S. Supreme Court filed 2025 seeking review of her conviction.", url:"https://www.justice.gov/epstein/doj-disclosures/court-records-maxwell-v-united-states-no-24-1073-us-2025-petition-cert", tags:"maxwell supreme court petition certiorari 2025 ghislaine" },
+  { id:"CR-009", cat:"Court Record", title:"Doe v. United States (S.D. Fla. 2008)", source:"No. 9:08-cv-80736 (S.D. Fla.)", desc:"Victim civil case against the U.S. government challenging the non-prosecution agreement. Landmark Crime Victims' Rights Act case.", url:"https://www.justice.gov/epstein/doj-disclosures/court-records-doe-v-united-states-no-908-cv-80736-sd-fla-2008", tags:"doe victim united states non-prosecution npa crime victims rights 2008" },
+  { id:"CR-010", cat:"Court Record", title:"[Redacted] v. Maxwell (S.D.N.Y. 2015)", source:"No. 1:15-cv-07433 (S.D.N.Y.)", desc:"Civil defamation suit against Ghislaine Maxwell 2015. Produced extensive discovery including deposition transcripts later unsealed.", url:"https://www.justice.gov/epstein/doj-disclosures/court-records-v-maxwell-no-115-cv-07433-sdny-2015", tags:"maxwell civil defamation sdny 2015 deposition unsealed ghislaine" },
+  { id:"CR-011", cat:"Court Record", title:"Doe 17 v. Indyke (S.D.N.Y. 2019)", source:"No. 1:19-cv-09610 (S.D.N.Y.)", desc:"Civil lawsuit against Darren Indyke, Epstein's attorney and estate executor, filed 2019.", url:"https://www.justice.gov/epstein/doj-disclosures/court-records-doe-17-v-indyke-no-119-cv-09610-sdny-2019", tags:"indyke executor estate attorney civil sdny 2019" },
+  { id:"CR-012", cat:"Court Record", title:"USVI v. JPMorgan Chase Bank (S.D.N.Y. 2022)", source:"No. 1:22-cv-10904 (S.D.N.Y.)", desc:"US Virgin Islands sued JPMorgan Chase alleging the bank enabled Epstein's trafficking operation. Settled for $75 million.", url:"https://www.justice.gov/epstein/doj-disclosures/court-records-government-united-states-virgin-islands-v-jpmorgan-chase-bank-na-no-122-cv-10904-sdny-2022", tags:"virgin islands jpmorgan chase bank settlement 75 million 2022 sex trafficking" },
+  { id:"CR-013", cat:"Court Record", title:"Maxwell v. Estate of Epstein (V.I. 2020)", source:"No. ST-20-CV-155 (V.I. Super. Ct.)", desc:"Maxwell sued Epstein's estate in Virgin Islands seeking indemnification for her legal costs.", url:"https://www.justice.gov/epstein/doj-disclosures/court-records-maxwell-v-estate-jeffrey-epstein-no-st-20-cv-155-vi-super-ct-2020", tags:"maxwell estate virgin islands indemnification 2020 ghislaine" },
+  { id:"CR-014", cat:"Court Record", title:"Matter of the Estate of Jeffrey E. Epstein (V.I. 2021)", source:"No. ST-21-RV-00005 (V.I. Super. Ct.)", desc:"Probate proceedings for Epstein's estate in Virgin Islands. Estate valued at over $577 million.", url:"https://www.justice.gov/epstein/doj-disclosures/court-records-matter-estate-jeffrey-e-epstein-deceased-no-st-21-rv-00005-vi-super-ct-2021", tags:"estate probate virgin islands 2021 577 million" },
+  { id:"CR-015", cat:"Court Record", title:"In re: Grand Jury 05-02 & 07-103 (S.D. Fla. 2025)", source:"No. 9:25-mc-80920 (S.D. Fla.)", desc:"Recently unsealed grand jury materials from the original Palm Beach federal investigation 2005–2007.", url:"https://www.justice.gov/epstein/doj-disclosures/court-records-re-grand-jury-05-02-wpb-07-103-wpb-no-925-mc-80920-sd-fla-2025", tags:"grand jury 2025 unsealed palm beach federal investigation 2005 2007" },
+  { id:"CR-016", cat:"Court Record", title:"United States v. Noel (S.D.N.Y. 2019)", source:"No. 1:19-cr-00830 (S.D.N.Y.)", desc:"Federal criminal case against Epstein associates filed 2019.", url:"https://www.justice.gov/epstein/doj-disclosures/court-records-united-states-v-noel-no-119-cr-00830-sdny-2019", tags:"noel criminal sdny 2019 associate" },
+  { id:"CR-017", cat:"Court Record", title:"Operating Engineers Fund v. Dimon", source:"No. 1:23-cv-03903 (S.D.N.Y.)", desc:"Shareholder derivative lawsuit against JPMorgan CEO Jamie Dimon related to the bank's relationship with Epstein.", url:"https://www.justice.gov/epstein/doj-disclosures/court-records-operating-engineers-construction-industry-and-miscellaneous-pension-fund-v-dimon-no-123-cv-03903", tags:"dimon jpmorgan shareholder derivative 2023 ceo" },
+  { id:"CR-018", cat:"Court Record", title:"Jane Doe 43 v. Epstein (S.D.N.Y. 2017)", source:"No. 1:17-cv-00616 (S.D.N.Y.)", desc:"Civil lawsuit filed 2017 in Southern District of New York by Jane Doe 43 against Epstein.", url:"https://www.justice.gov/epstein/doj-disclosures/court-records-jane-doe-43-v-epstein-no-117-cv-00616-sdny-2017", tags:"jane doe 43 civil sdny 2017" },
+  // FOIA
+  { id:"FOIA-001", cat:"FOIA", title:"FBI — FOIA Records", source:"Federal Bureau of Investigation", desc:"Records released by the FBI under FOIA requests. Redactions applied under 5 U.S.C. § 552.", url:"https://www.justice.gov/epstein/doj-disclosures/foia-federal-bureau-investigation-fbi", tags:"fbi foia freedom of information federal bureau investigation" },
+  { id:"FOIA-002", cat:"FOIA", title:"Bureau of Prisons — FOIA Records", source:"Federal Bureau of Prisons (BOP)", desc:"BOP records released under FOIA. Related to Epstein's detention at MCC New York prior to his death August 2019.", url:"https://www.justice.gov/epstein/doj-disclosures/foia-federal-bureau-prisons-bop", tags:"bop bureau prisons foia mcc new york detention death 2019" },
+  { id:"FOIA-003", cat:"FOIA", title:"Customs and Border Protection — FOIA Records", source:"Customs and Border Protection (CBP)", desc:"CBP records released under FOIA. Includes travel and entry records related to Epstein and associates.", url:"https://www.justice.gov/epstein/doj-disclosures/foia-customs-and-border-protection-cbp", tags:"cbp customs border protection foia travel entry records" },
+  { id:"FOIA-004", cat:"FOIA", title:"Florida — FOIA Records", source:"State of Florida", desc:"Florida state agency records released under FOIA and Florida public records law. Related to the 2006 Palm Beach investigation.", url:"https://www.justice.gov/epstein/doj-disclosures/foia-florida", tags:"florida foia state records palm beach 2006 investigation" },
+  // PRIOR DISCLOSURES
+  { id:"PD-001", cat:"Prior Disclosure", title:"First Phase of Declassified Epstein Files", source:"DOJ Prior Disclosures", desc:"The initial first phase of documents declassified and released by the DOJ before the full EFTA disclosure.", url:"https://www.justice.gov/epstein/doj-disclosures/first-phase-declassified-epstein-files", tags:"first phase declassified prior initial release" },
+  { id:"PD-002", cat:"Prior Disclosure", title:"BOP Video Footage", source:"Federal Bureau of Prisons", desc:"Video footage from MCC New York related to Epstein's time in custody and death on August 10 2019.", url:"https://www.justice.gov/epstein/doj-disclosures/bop-video-footage", tags:"bop video footage mcc new york death august 2019 prison surveillance" },
+  { id:"PD-003", cat:"Prior Disclosure", title:"Maxwell Proffer", source:"DOJ Prior Disclosures", desc:"Proffer materials related to Ghislaine Maxwell — statements made to prosecutors in exchange for potential cooperation consideration.", url:"https://www.justice.gov/epstein/doj-disclosures/maxwell-proffer", tags:"maxwell proffer cooperation statement prosecutors ghislaine" },
+  { id:"PD-004", cat:"Prior Disclosure", title:"Memoranda and Correspondence", source:"DOJ Prior Disclosures", desc:"Internal DOJ memoranda and correspondence related to the Epstein investigation, including materials related to the 2007–2008 non-prosecution agreement.", url:"https://www.justice.gov/epstein/doj-disclosures/memoranda-and-correspondence", tags:"memoranda correspondence internal doj non-prosecution agreement npa 2007 2008" },
+  // HOUSE COMMITTEE
+  { id:"HC-001", cat:"House Committee", title:"House Committee on Oversight — Epstein Records", source:"House Committee on Oversight and Government Reform", desc:"Numerous Epstein-related records released by the House Committee on Oversight and Government Reform, including documents provided by DOJ to Congress.", url:"https://oversight.house.gov/release/oversight-committee-releases-epstein-records-provided-by-the-department-of-justice/", tags:"house committee oversight government reform records congress" },
+];
+
+const catClass = {
+  "DOJ Disclosure":  "cat-doj",
+  "Court Record":    "cat-court",
+  "FOIA":            "cat-foia",
+  "Prior Disclosure":"cat-prior",
+  "House Committee": "cat-house",
+};
+
+let currentCat = "all";
+let currentSearch = "";
+
+function highlight(text, term) {
+  if (!term) return text;
+  const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return text.replace(new RegExp(`(${escaped})`, 'gi'), '<mark>$1</mark>');
+}
+
+function render() {
+  const grid = document.getElementById('recordsGrid');
+  const q = currentSearch.toLowerCase();
+
+  const filtered = RECORDS.filter(r => {
+    const catMatch = currentCat === "all" || r.cat === currentCat;
+    const searchMatch = !q ||
+      r.title.toLowerCase().includes(q) ||
+      r.desc.toLowerCase().includes(q) ||
+      r.source.toLowerCase().includes(q) ||
+      r.tags.toLowerCase().includes(q) ||
+      r.id.toLowerCase().includes(q);
+    return catMatch && searchMatch;
+  });
+
+  document.getElementById('resultsCount').innerHTML =
+    `<strong>${filtered.length}</strong> record${filtered.length !== 1 ? 's' : ''} found`;
+
+  if (filtered.length === 0) {
+    grid.innerHTML = `<div class="no-results">
+      <div class="no-results-icon">🔍</div>
+      <h3>No records found</h3>
+      <p>Try a different search term or category</p>
+    </div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map(r => `
+    <a class="record-card" href="${r.url}" target="_blank" rel="noopener">
+      <div>
+        <div class="record-top">
+          <span class="cat-badge ${catClass[r.cat]}">${r.cat}</span>
+          <span class="record-id">${r.id}</span>
+        </div>
+        <div class="record-title">${highlight(r.title, currentSearch)}</div>
+        <div class="record-source">${r.source}</div>
+        <div class="record-desc">${highlight(r.desc, currentSearch)}</div>
+      </div>
+      <div class="record-arrow">→</div>
+    </a>
+  `).join('');
+}
+
+function updateCounts() {
+  const cats = ["all", "DOJ Disclosure", "Court Record", "FOIA", "Prior Disclosure", "House Committee"];
+  const ids   = ["all", "doj", "court", "foia", "prior", "house"];
+  cats.forEach((cat, i) => {
+    const count = cat === "all" ? RECORDS.length : RECORDS.filter(r => r.cat === cat).length;
+    const el = document.getElementById('count-' + ids[i]);
+    if (el) el.textContent = count;
+  });
+  document.getElementById('totalCount').textContent = RECORDS.length;
+}
+
+function filterCat(cat, btn) {
+  currentCat = cat;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  render();
+}
+
+function doSearch() {
+  currentSearch = document.getElementById('searchInput').value.trim();
+  render();
+}
+
+document.getElementById('searchInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter') doSearch();
+});
+document.getElementById('searchInput').addEventListener('input', e => {
+  currentSearch = e.target.value.trim();
+  render();
+});
+
+updateCounts();
+render();
+</script>
+</body>
+</html>
